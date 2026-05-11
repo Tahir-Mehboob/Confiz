@@ -1,0 +1,45 @@
+
+Problem: Inventory Management REST API
+
+Build a Spring Boot application that exposes a REST API for managing
+product stock in a retail warehouse.
+
+Setup:
+- Use Spring Boot (Spring Web starter is enough; no database required)
+- In-memory storage is fine (e.g., a Map inside a @Service bean)
+- Return appropriate HTTP status codes and JSON responses
+
+Required Endpoints:
+
+1. POST /api/inventory/{productId}/add
+   Request body: { "quantity": 10 }
+   - Adds incoming stock for the product.
+   - If the product is new, create an entry; otherwise add to existing stock.
+   - Returns the updated stock.
+
+2. POST /api/inventory/{productId}/fulfill
+   Request body: { "quantity": 3 }
+   - Reduces stock by the given quantity (order fulfillment).
+   - Should return an appropriate error if:
+       a) The product does not exist
+       b) There is not enough stock
+
+3. GET /api/inventory/{productId}
+   - Returns the current stock for the product.
+   - Returns 404 if the product does not exist.
+
+4. GET /api/inventory/low-stock?threshold=5
+   - Returns a list of products whose stock is below the given threshold.
+
+Requirements:
+- Use proper Spring Boot structure: Controller, Service, (DTOs if needed)
+- Use dependency injection correctly
+- Handle errors gracefully with appropriate HTTP status codes
+  (e.g., 400, 404, 409) and meaningful response messages
+- Demonstrate the API works — either by running it and hitting endpoints
+  (curl / Postman / browser), or by writing a simple test in main
+
+Notes:
+- Please think out loud as you design your approach.
+- Feel free to ask clarifying questions before you start coding.
+- Please paste your final code in the Teams chat at the end.
